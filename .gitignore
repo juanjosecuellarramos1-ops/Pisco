@@ -1,0 +1,9 @@
+# Estado local de taste-skill: perfiles de Chrome, reportes y capturas.
+.taste-skill/*
+!.taste-skill/history.json
+!.taste-skill/layout-history.json
+!.taste-skill/effects-history.json
+!.taste-skill/bg-history.json
+!.taste-skill/waivers.json
+shots/
+.DS_Store
