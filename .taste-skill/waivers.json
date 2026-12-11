@@ -1,0 +1,7 @@
+[
+  {
+    "check": "phone-number",
+    "target": "a.btn.btn--secondary \"https://wa.me/573118572799\"",
+    "reason": "El brief entrega este número de WhatsApp como el contacto real de PISCODEX y pide un enlace directo visible; no es un número inventado."
+  }
+]
