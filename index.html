@@ -1,76 +1,518 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CO" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PISCODEX | Software & Technology</title>
-<meta name="description" content="Desarrollo web, software a medida y soluciones digitales para empresas y emprendedores.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PISCODEX: software a medida y automatización para negocios</title>
+<meta name="description" content="Hacemos apps de producción, asistentes que toman pedidos por WhatsApp y automatizaciones del papeleo. Trilla funciona en Café GAVE desde marzo de 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PISCODEX: software a medida y automatización para negocios">
+<meta property="og:description" content="Apps de producción, asistentes de WhatsApp y automatización del papeleo para empresas.">
+<meta property="og:url" content="https://pisco28.vercel.app/">
+<meta property="og:image" content="https://pisco28.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#071326">
+<!-- <link rel="canonical" href="https://[dominio de PISCODEX]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-:root{--bg:#071326;--panel:#10213a;--cyan:#19d5df;--blue:#2387ff;--white:#f5f8ff;--muted:#b2c1d4;--line:#24415f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#12365a 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-.wrap{width:min(1100px,92%);margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:2px;font-size:25px}.brand span{color:var(--cyan)}.mark{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:10px;border:2px solid var(--cyan);border-radius:11px;color:var(--cyan);font-weight:900}
-.btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700}.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#041426}.outline{border:1px solid #3c6489;color:var(--white);margin-left:8px}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:75px 0 90px}.tag{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:15px 0}.hero h1 span{color:var(--cyan)}.lead{font-size:18px;color:var(--muted);max-width:620px}.visual{border:1px solid #275174;border-radius:26px;padding:30px;text-align:center;background:linear-gradient(145deg,#132d4c,#09172b);box-shadow:0 25px 65px #0005}.visual .symbol{font-size:90px;font-weight:900;letter-spacing:-8px;color:var(--white);text-shadow:0 0 28px #16cde577}.visual .symbol span{color:var(--cyan)}.visual small{letter-spacing:4px;color:var(--muted)}
-section{padding:65px 0}.alt{background:#0b1b30;border-block:1px solid var(--line)}h2{text-align:center;font-size:36px;margin:0 0 10px}.sub{text-align:center;color:var(--muted);max-width:670px;margin:0 auto 35px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#122641,#0b1b30);border:1px solid var(--line);border-radius:17px;padding:24px}.card .ico{font-size:27px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);margin:0}.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.contact h2{text-align:left;font-size:40px}form{background:#10213a;border:1px solid var(--line);padding:25px;border-radius:18px}label{display:block;margin:12px 0 5px;font-size:14px}input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #34516e;background:#071326;color:white;font:inherit}textarea{min-height:90px}button{border:0;cursor:pointer;width:100%;margin-top:17px;font-size:16px}.note{font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
-@media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.hero{padding:45px 0 60px}.cards{grid-template-columns:1fr}.visual{max-width:420px;margin:auto}h2{font-size:29px}.outline{margin:10px 0 0}.nav .navcta{font-size:13px;padding:10px}}
+:root {
+  --p-bg: #071326; --p-surface: #10213a; --p-ink: #f5f8ff; --p-muted: #b2c1d4;
+  --p-accent: #19d5df; --p-accent-ink: #071326; --p-action: #19d5df; --p-action-ink: #071326;
+  --p-inv-bg: #f5f8ff; --p-inv-surface: #e2e6ee; --p-inv-ink: #071326; --p-inv-muted: #566171;
+  --p-inv-accent: #071326; --p-inv-accent-ink: #f5f8ff; --p-inv-action: #071326; --p-inv-action-ink: #f5f8ff;
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<!-- page CSS: only what sits inside a visual (the drawn windows of Trilla, papedir and the hero), the app frame's recipe, the form panel -->
+<style>
+  /* the logo: PISCODEX's own mark (the P tile and the wordmark of the earlier site) */
+  .pc-logo { display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.06em; }
+  .pc-logo svg { height: 28px; width: 28px; flex: none; }
+  .pc-logo b { font-weight: 500; color: var(--accent); }
+
+  /* UI accent inside the drawn windows: the brand's electric blue */
+  .ui, .pc-win { --fx-accent: #2387ff; --fx-accent-ink: #ffffff; }
+
+  /* hero window: the restaurant's WhatsApp, papedir answering a customer */
+  .pc-win { background: #ffffff; color: #13202f; border-radius: 14px; overflow: hidden; font: 400 14px/1.45 var(--font-text); box-shadow: 0 0 0 1px rgb(7 19 38 / .08), 0 30px 70px -30px rgb(7 19 38 / .7); }
+  .pc-win__bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-bottom: 1px solid #e6eaf0; font-size: 13px; color: #4c5a6b; }
+  .pc-win__bar b { font-weight: 500; color: #13202f; } .pc-win__bar .sp { flex: 1; }
+  .pc-win__bar img { width: 18px; height: 18px; }
+  .pc-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+  .pc-inbox { border-right: 1px solid #e6eaf0; padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .pc-inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+  .pc-inbox .t.is-on { background: #eef3f8; }
+  .pc-inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 13px/1 var(--font-text); font-style: normal; color: #13202f; }
+  .pc-inbox .t b { font-weight: 500; } .pc-inbox .t time { color: #5c6a7a; font-size: 13px; }
+  .pc-inbox .t span { grid-column: 2 / -1; color: #5c6a7a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-convo { display: grid; align-content: start; gap: 8px; padding: 14px 18px; background: #f3f0ea; min-width: 0; }
+  .pc-msg { max-width: 80%; padding: 9px 13px; border-radius: 14px; line-height: 1.45; }
+  .pc-msg--in { justify-self: start; background: #ffffff; border-top-left-radius: 4px; }
+  .pc-msg--out { justify-self: end; background: #d6f5e3; border-top-right-radius: 4px; max-width: 86%; }
+  .pc-msg small { display: block; margin-top: 2px; font-size: 13px; color: #5c6a7a; }
+  .pc-voice { display: flex; align-items: center; gap: 10px; }
+  .pc-voice svg { width: 16px; height: 16px; flex: none; color: #2387ff; }
+  .pc-voice span { height: 4px; flex: 1; min-width: 120px; border-radius: 4px; background: repeating-linear-gradient(90deg, #9fb0c3 0 3px, transparent 3px 6px); }
+  .pc-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4c5a6b; }
+  .pc-tool::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #2387ff; border-right-color: transparent; }
+  .pc-acts { display: grid; justify-self: end; width: min(100%, 260px); background: #ffffff; border-radius: 4px 4px 10px 10px; }
+  .pc-acts span { padding: 7px 12px; text-align: center; font-size: 13px; color: #0b6bcb; border-top: 1px solid #e3e8ee; }
+  @media (max-width: 639px) {
+    .pc-win__body { grid-template-columns: 1fr; } .pc-inbox { display: none; }
+    .pc-win__bar .sp ~ span, .hero__window .pc-tool { display: none; }
+    .hero__window .pc-convo { padding: 12px 14px; font-size: 13px; }
+  }
+
+  /* Trilla: the app frame (sections-library.md, app-frame, the whole recipe) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Trilla: the open lot (drawn for this page: its stages, weights and the shrinkage) */
+  .pc-lot { padding: 0; font-size: 13px; line-height: 16px; color: var(--u-ink); }
+  .pc-lot__head { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); }
+  .pc-lot__head b { font-weight: 500; } .pc-lot__head .sp { flex: 1; } .pc-lot__head span { color: var(--u-muted); }
+  .pc-lot__btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line-2); color: var(--u-ink) !important; font-weight: 500; }
+  .pc-lot__btn img { width: 14px; height: 14px; }
+  .pc-lot__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 16px; border-bottom: 1px solid var(--u-line); }
+  .pc-lot__meta dt { color: var(--u-muted); margin-bottom: 4px; }
+  .pc-lot__meta dd { margin: 0; font-weight: 500; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .pc-lot__meta dd.is-acc { color: var(--u-accent-text); }
+  .pc-stages { list-style: none; margin: 0; padding: 8px 16px 24px; }
+  .pc-stage { display: grid; grid-template-columns: 22px 92px minmax(0, 1fr) 84px 64px; align-items: center; gap: 0 12px; height: 44px; }
+  .pc-stage + .pc-stage { box-shadow: inset 0 1px 0 var(--u-line); }
+  .pc-stage__dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--u-line-2); }
+  .pc-stage.is-done .pc-stage__dot { background: var(--u-ink); box-shadow: none; }
+  .pc-stage.is-done .pc-stage__dot svg { width: 12px; height: 12px; stroke: var(--u-bg); stroke-width: 2; fill: none; }
+  .pc-stage.is-run .pc-stage__dot { box-shadow: inset 0 0 0 2px var(--u-accent); }
+  .pc-stage__name { font-weight: 500; }
+  .pc-stage__who { color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-stage__kg { text-align: right; font-variant-numeric: tabular-nums; }
+  .pc-stage__loss { text-align: right; color: var(--u-muted); font-variant-numeric: tabular-nums; }
+  .pc-stage:not(.is-done):not(.is-run) :is(.pc-stage__name, .pc-stage__kg) { color: var(--u-muted); }
+  .pc-stage.is-run .pc-stage__kg { color: var(--u-accent-text); }
+  @media (max-width: 639px) { .pc-stage { grid-template-columns: 22px 1fr 76px 52px; } .pc-stage__who { display: none; } .pc-lot__head > span:not(.pc-lot__btn) { display: none; } }
+
+  /* papedir: the order link on a phone, drawn for this page */
+  #papedir .frame--split .stage > .at-rise { --w: 320px; --ay: 48px; }
+  .pc-shop { width: 320px; background: #ffffff; color: #13202f; border-radius: 28px 28px 0 0; padding: 14px 14px 0; font: 400 14px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(7 19 38 / .08), 0 30px 60px -30px rgb(7 19 38 / .6); }
+  .pc-shop__url { height: 30px; border-radius: 99px; background: #eef2f6; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4c5a6b; }
+  .pc-shop__title { margin: 16px 4px 2px; font: 500 18px/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .pc-shop__sub { margin: 0 4px 12px; color: #5c6a7a; font-size: 13px; }
+  .pc-shop ul { list-style: none; margin: 0; padding: 0; }
+  .pc-shop li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 10px 4px; border-top: 1px solid #e6eaf0; }
+  .pc-shop li span { color: #5c6a7a; font-size: 13px; }
+  .pc-shop li b { font-weight: 500; }
+  .pc-shop li .pc-qty { grid-row: 1 / span 2; grid-column: 2; display: inline-flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 99px; box-shadow: inset 0 0 0 1px #d5dde6; font-weight: 500; color: #13202f; font-variant-numeric: tabular-nums; }
+  .pc-shop__send { margin: 14px 0 0; height: 44px; border-radius: 12px; background: #13202f; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; }
+  .pc-shop__send img { width: 18px; height: 18px; }
+  .pc-shop__pay { margin: 10px 4px 16px; text-align: center; color: #5c6a7a; font-size: 13px; }
+  .pc-stats { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+  .pc-stat { display: flex; align-items: baseline; gap: var(--s-4); margin: 0; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+  .pc-stat .t-stat { flex: none; min-width: 3.4ch; font: var(--display-weight) var(--t-stat)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+
+  /* Fumi Espray: the checklist's six documents */
+  #contratos .frame--split .stage > .at-rise { --fit-max: 360px; --ay: 48px; }
+
+  /* the contact form on its panel */
+  .pc-formbox { background: var(--g-alt, var(--card)); border-radius: var(--r-lg); padding: var(--s-7); }
+  .pc-steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-5); counter-reset: s; }
+  .pc-steps li { display: block; }
+  .pc-steps li::before { counter-increment: s; content: "0" counter(s); display: block; font: 500 var(--t-small)/20px var(--font-mono); color: var(--accent); }
+  .pc-steps b { font-weight: 500; font-size: var(--t-card); }
+  .pc-steps p { margin: var(--s-1) 0 0; }
+  .pc-more { margin-top: var(--s-5); }
+  .ui-wa { margin-top: var(--s-6); max-width: 440px; background: #efeae2; color: #13202f; border-radius: var(--r-md); padding: var(--s-4); }
+  .ui-wa__head { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-3); font-size: var(--t-small); color: #3d4a59; }
+  .ui-wa__msg { margin: 0; padding: var(--s-3) var(--s-4); border-radius: 12px 4px 12px 12px; background: #d6f5e3; font-size: 15px; line-height: 1.5; white-space: pre-line; }
+  html { color-scheme: dark; }
+  a, button, select, input, textarea { touch-action: manipulation; }
+  .hero__window :is(.ui-pause, .loop-pause) { --ink: #071326; --bg: #ffffff; }
+  @media (max-width: 639px) { #trilla { padding-top: calc(var(--section) + 96px); } }
+  /* the split rows sit in the middle of their screens, so the gaps at a change of ground stay even */
+  @media (min-width: 640px) { #contratos > .wrap, #servicios > .wrap { justify-content: center; } }
+  /* the tablet and the phone: a two-screen section is two groups, the words on the first screen and the mock or form on the second */
+  @media (max-width: 639px) {
+    #servicios .rows > li { padding-block: var(--s-2); }
+    #servicios .stack-5 > * + * { margin-top: var(--s-3); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    :is(#servicios, #contacto) > .wrap > .grid { height: 100%; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); align-items: start; }
+  }
+  @media (max-width: 639px) {
+    :is(#papedir, #contratos) > .wrap > .grid { height: 100%; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); align-items: start; }
+  }
+  #servicios .frame { --ratio: 80%; }
+  @media (max-width: 639px) { #servicios .frame { --ratio: 150%; } }
+  /* the tablet: the stacked list and diagram, and the stacked steps and form, take two screens there */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #servicios, #contacto { --h: 2; }
+    #papedir .frame--split { --ratio: 56%; }
+    #contratos .frame--split { --ratio: 60%; }
+    footer.footer .footer__col { grid-column: auto / span 4; }
+  }
+  @media (max-width: 639px) { .pc-formbox { padding: var(--s-5); } }
 </style>
 </head>
 <body>
-<header class="wrap nav">
- <div class="brand"><span class="mark">P</span>PIS<span>CODEX</span></div>
- <a class="btn outline navcta" href="#contacto">Solicitar cotización</a>
+<!-- type: software (a studio that builds and sells software)
+     deal: hero centred, nav nav-centre, close close-type, footer footer-dark, rhythm dark-band, buttons pill,
+           mark: the client's own (the P tile of the earlier site) in place of the dealt arc, ground sage,
+           grounds none (bg-mist and bg-band were dealt twice; their padding and centring broke the one-screen box), effect fluted-glass in the hero window,
+           palette: the client's own colours through start.mjs brand, type gabarito (Gabarito / Figtree + DM Mono)
+     moments: counter-rolls (papedir: the three pilot figures), line-carries-colour (contratos, on the inverse ground) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo pc-logo" href="#top" aria-label="PISCODEX, inicio">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#19d5df" stroke-width="2"/><path d="M10 20V8h4.6a3.9 3.9 0 0 1 0 7.8H10" fill="none" stroke="#19d5df" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <span translate="no">PIS<b>CODEX</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#trilla">Trilla</a></div>
+      <div class="nav__item"><a class="nav__link" href="#papedir">papedir</a></div>
+      <div class="nav__item"><a class="nav__link" href="#servicios">Servicios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contratos">Contratos</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contacto">Cuéntanos tu proceso</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
-<main>
- <div class="wrap hero">
-  <div><div class="tag">Software & Technology</div>
-   <h1>Convertimos tus ideas en <span>soluciones digitales.</span></h1>
-   <p class="lead">Diseñamos y desarrollamos páginas web, aplicaciones y sistemas a medida para empresas y emprendedores que quieren crecer con tecnología.</p>
-   <a class="btn primary" href="#contacto">Cuéntanos tu proyecto</a>
-   <a class="btn outline" href="#servicios">Ver servicios</a>
-  </div>
-  <div class="visual"><div class="symbol">P<span>X</span></div><small>SOFTWARE & TECHNOLOGY</small><p style="color:var(--muted)">Innovación que impulsa tu negocio.</p></div>
- </div>
- <section class="alt" id="servicios"><div class="wrap">
-  <h2>Soluciones para hacer crecer tu negocio</h2><p class="sub">Tecnología útil, funcional y pensada para resolver necesidades reales.</p>
-  <div class="cards">
-   <article class="card"><div class="ico">🌐</div><h3>Páginas web</h3><p>Sitios corporativos, landing pages y páginas para presentar tu negocio en internet.</p></article>
-   <article class="card"><div class="ico">⚙️</div><h3>Software a medida</h3><p>Sistemas y plataformas creados según los procesos de tu empresa.</p></article>
-   <article class="card"><div class="ico">📱</div><h3>Aplicaciones</h3><p>Aplicaciones web y herramientas digitales para tus clientes y tu equipo.</p></article>
-   <article class="card"><div class="ico">🛒</div><h3>Tiendas virtuales</h3><p>Catálogos y experiencias de compra para mostrar y vender tus productos.</p></article>
-   <article class="card"><div class="ico">🔗</div><h3>Integraciones y APIs</h3><p>Conectamos servicios y plataformas para simplificar el trabajo.</p></article>
-   <article class="card"><div class="ico">🤖</div><h3>Automatización</h3><p>Digitalizamos tareas repetitivas para ahorrar tiempo y reducir errores.</p></article>
-  </div>
- </div></section>
- <section><div class="wrap"><h2>Tu proyecto, paso a paso</h2><p class="sub">Primero entendemos tu necesidad; después definimos una solución.</p>
-  <div class="cards">
-   <article class="card"><div class="tag">01 / ESCUCHAMOS</div><h3>Cuéntanos tu idea</h3><p>Conocemos tu negocio y el reto que quieres resolver.</p></article>
-   <article class="card"><div class="tag">02 / PROPONEMOS</div><h3>Definimos el alcance</h3><p>Revisamos funcionalidades y una propuesta de trabajo.</p></article>
-   <article class="card"><div class="tag">03 / DESARROLLAMOS</div><h3>Construimos la solución</h3><p>Avanzamos contigo y validamos el resultado.</p></article>
-  </div>
- </div></section>
- <section class="alt" id="contacto"><div class="wrap contact">
-  <div><div class="tag">Hablemos</div><h2>¿Qué te gustaría crear?</h2><p class="lead">Déjanos tus datos y cuéntanos qué necesitas. Prepararemos un mensaje para que puedas enviarlo directamente por WhatsApp.</p></div>
-  <form id="lead">
-   <label for="nombre">Nombre *</label><input id="nombre" required placeholder="Tu nombre">
-   <label for="telefono">Número de contacto *</label><input id="telefono" required inputmode="tel" placeholder="Tu número">
-   <label for="empresa">Empresa o negocio</label><input id="empresa" placeholder="Nombre de tu negocio">
-   <label for="servicio">Servicio que necesitas *</label><select id="servicio" required><option value="">Selecciona una opción</option><option>Página web</option><option>Software a medida</option><option>Aplicación web</option><option>Tienda virtual</option><option>Integraciones / APIs</option><option>Automatización</option><option>Necesito asesoría</option></select>
-   <label for="detalle">Cuéntanos brevemente tu idea</label><textarea id="detalle" placeholder="Describe tu proyecto (opcional)"></textarea>
-   <button class="btn primary" type="submit">Enviar solicitud por WhatsApp ↗</button>
-   <p class="note">El formulario no almacena los datos: prepara un mensaje que tú decides enviar por WhatsApp. Antes de publicar, configura el número de la empresa en el código.</p>
-  </form>
- </div></section>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <p class="pill"><span>Trilla, en uso diario en Café GAVE desde marzo de 2026</span></p>
+        <h1 id="hero-h">Software a medida para tu negocio</h1>
+        <p class="hero__lead">Apps de producción, asistentes que toman pedidos por WhatsApp y automatización del papeleo, hechos sobre cómo ya trabajas.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#contacto">Cuéntanos tu proceso<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://wa.me/573118572799" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="fluted-glass" data-fx-seed="7" role="img" aria-label="El asistente de papedir entiende la nota de voz de un cliente, arma el pedido con el menú y pide en un solo mensaje los datos que faltan">
+        <div class="ly-piece ui pc-win" aria-hidden="true">
+          <div class="pc-win__bar"><img src="assets/icons/whatsapp.svg" alt="" width="18" height="18"><span><b>WhatsApp del restaurante</b> · asistente de papedir</span><span class="sp"></span><span>Menú de hoy</span></div>
+          <div class="pc-win__body">
+            <div class="pc-inbox">
+              <div class="t is-on"><i style="background:#cfe6ff">CR</i><b>Carolina R.</b><time>12:04</time><span>Nota de voz · 0:14</span></div>
+              <div class="t"><i style="background:#d6f5e3">JP</i><b>Julián P.</b><time>11:58</time><span>Pedido confirmado · domicilio</span></div>
+              <div class="t"><i style="background:#ffe6c7">DT</i><b>Diana T.</b><time>11:41</time><span>¿Hasta qué hora hay almuerzo?</span></div>
+              <div class="t"><i style="background:#e4e9f0">MS</i><b>Mateo S.</b><time>11:30</time><span>Pedido confirmado · recoge</span></div>
+            </div>
+            <div class="pc-convo" data-ly-steps="900">
+              <div class="pc-msg pc-msg--in"><span class="pc-voice"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a2.5 2.5 0 0 0-2.5 2.5v4a2.5 2.5 0 0 0 5 0V4A2.5 2.5 0 0 0 8 1.5zM3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span></span>0:14</span><small>«Dos almuerzos del día y una limonada de coco, para domicilio»</small></div>
+              <div class="pc-tool" data-step>Armando el pedido con el menú de hoy</div>
+              <div class="pc-msg pc-msg--out" data-step>Listo: 2 almuerzos del día y 1 limonada de coco, para domicilio. Para enviarlo me falta la dirección y el nombre de quien recibe.<small>12:04</small></div>
+              <div class="pc-acts" data-step><span>Confirmar pedido</span><span>Cambiar algo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="trilla" aria-labelledby="trilla-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="section-head span-5"><h2 id="trilla-h">Trilla, órdenes de producción para trilladoras</h2></div>
+        <p class="span-6 start-7 muted">Café GAVE, trilladora de servicio en Neiva, la usa a diario desde marzo de 2026. Cada lote de maquila se pesa al recibir, trillar, clasificar, tostar, empacar y entregar, y la merma se calcula sola.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Trilla: la lista de lotes de la trilladora junto al lote abierto, con el peso de cada etapa, la merma calculada y el botón para sacar su PDF" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="En trilla" data-work="Tostando" data-done="Entregado">
+            <div class="ui-win__bar">
+              <span class="ui-win__crumb">Trilla <i>/</i> <b>Lotes</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar lote</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Lotes<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3zM3 7h10M7 3.5v9"/></svg>Kardex</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Clientes</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13V8M8 13V4M13 13V6"/></svg>Informe</span>
+                <span class="ui-win__label">Rol</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">·</span>Operario</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Cliente</span><span>Lote</span><span>Etapa</span><span>Día</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row is-sel" data-row><span class="ui-avatar" data-tone="1">JP</span><span class="ui-win__who">J. Pérez</span><span class="ui-win__sub">Lote 0412 · 1.250 kg</span><span class="ui-win__st is-you" data-st>Tueste</span><span class="ui-win__age">hoy</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AL</span><span class="ui-win__who">A. López</span><span class="ui-win__sub">Lote 0411 · 640 kg</span><span class="ui-win__st" data-st>Clasifica</span><span class="ui-win__age">hoy</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MR</span><span class="ui-win__who">M. Rojas</span><span class="ui-win__sub">Lote 0410 · 2.100 kg</span><span class="ui-win__st" data-st>Trilla</span><span class="ui-win__age">hoy</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CG</span><span class="ui-win__who">C. Gómez</span><span class="ui-win__sub">Lote 0409 · 380 kg</span><span class="ui-win__st" data-st>Recibido</span><span class="ui-win__age">ayer</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">LV</span><span class="ui-win__who">L. Vargas</span><span class="ui-win__sub">Lote 0408 · 900 kg</span><span class="ui-win__st" data-st>Empaca</span><span class="ui-win__age">ayer</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">JP</span><span class="ui-win__who">J. Pérez</span><span class="ui-win__sub">Lote 0407 · 1.400 kg</span><span class="ui-win__st is-done" data-st>Entregado</span><span class="ui-win__age">lun</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RM</span><span class="ui-win__who">R. Muñoz</span><span class="ui-win__sub">Lote 0406 · 520 kg</span><span class="ui-win__st is-done" data-st>Entregado</span><span class="ui-win__age">lun</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AL</span><span class="ui-win__who">A. López</span><span class="ui-win__sub">Lote 0405 · 760 kg</span><span class="ui-win__st is-done" data-st>Entregado</span><span class="ui-win__age">sáb</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ET</span><span class="ui-win__who">E. Torres</span><span class="ui-win__sub">Lote 0404 · 1.050 kg</span><span class="ui-win__st is-done" data-st>Entregado</span><span class="ui-win__age">sáb</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ui-panel pc-lot">
+            <div class="pc-lot__head"><b>Lote 0412</b><span>J. Pérez · maquila, tostado medio</span><span class="sp"></span><span class="pc-lot__btn"><img src="assets/icons/pdf.svg" alt="" width="14" height="14" loading="lazy">PDF del lote</span></div>
+            <dl class="pc-lot__meta">
+              <div><dt>Entró</dt><dd>1.250 kg pergamino</dd></div>
+              <div><dt>Va en</dt><dd>806 kg</dd></div>
+              <div><dt>Merma acumulada</dt><dd class="is-acc">35,5 %</dd></div>
+            </dl>
+            <ol class="pc-stages">
+              <li class="pc-stage is-done"><span class="pc-stage__dot"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="pc-stage__name">Recibe</span><span class="pc-stage__who">Atención al cliente · lun 7:40</span><span class="pc-stage__kg">1.250 kg</span><span class="pc-stage__loss">—</span></li>
+              <li class="pc-stage is-done"><span class="pc-stage__dot"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="pc-stage__name">Trilla</span><span class="pc-stage__who">Operario · lun 10:15</span><span class="pc-stage__kg">1.000 kg</span><span class="pc-stage__loss">20,0 %</span></li>
+              <li class="pc-stage is-done"><span class="pc-stage__dot"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="pc-stage__name">Clasifica</span><span class="pc-stage__who">Operario · mar 8:05</span><span class="pc-stage__kg">960 kg</span><span class="pc-stage__loss">4,0 %</span></li>
+              <li class="pc-stage is-run"><span class="pc-stage__dot"></span><span class="pc-stage__name">Tuesta</span><span class="pc-stage__who">Operario · en curso</span><span class="pc-stage__kg">806 kg</span><span class="pc-stage__loss">16,0 %</span></li>
+              <li class="pc-stage"><span class="pc-stage__dot"></span><span class="pc-stage__name">Empaca</span><span class="pc-stage__who">Pendiente</span><span class="pc-stage__kg">—</span><span class="pc-stage__loss">—</span></li>
+              <li class="pc-stage"><span class="pc-stage__dot"></span><span class="pc-stage__name">Entrega</span><span class="pc-stage__who">Pendiente</span><span class="pc-stage__kg">—</span><span class="pc-stage__loss">—</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="papedir" style="--hm: 2" aria-labelledby="papedir-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="papedir-h">papedir toma los pedidos en el WhatsApp del restaurante. <span class="muted">Lo hicimos nosotros.</span></h2>
+          <p class="t-lead">El asistente entiende textos y notas de voz, arma el pedido con el menú y el cliente lo confirma en el mismo chat. Si falta la dirección o el pago, lo pide en un solo mensaje.</p>
+          <div class="pc-stats" data-moment="counter-rolls">
+            <p class="pc-stat"><span class="t-stat">116</span><span class="muted">conversaciones reales en 4 días, en un restaurante piloto</span></p>
+            <p class="pc-stat"><span class="t-stat">63 %</span><span class="muted">pidió escribiendo en el chat</span></p>
+            <p class="pc-stat"><span class="t-stat">11 %</span><span class="muted">usó el enlace de la tienda</span></p>
+          </div>
+          <p class="pc-more"><a class="link" href="https://www.papedir.com" target="_blank" rel="noopener">Ver papedir.com</a></p>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="El enlace de pedido de papedir en un celular: el menú del día, las cantidades y el botón que envía el pedido al WhatsApp del restaurante">
+          <div class="stage stage--fade-b"><div class="at-rise to-edge" aria-hidden="true">
+            <div class="ui pc-shop">
+              <div class="pc-shop__url">Enlace de pedido</div>
+              <p class="pc-shop__title">Menú de hoy</p>
+              <p class="pc-shop__sub">Sin app y sin registro</p>
+              <ul>
+                <li><b>Almuerzo del día</b><span>Sopa, seco y jugo</span><span class="pc-qty">− 2 +</span></li>
+                <li><b>Limonada de coco</b><span>Vaso grande</span><span class="pc-qty">− 1 +</span></li>
+                <li><b>Jugo de mora</b><span>En agua o en leche</span><span class="pc-qty">− 0 +</span></li>
+              </ul>
+              <div class="pc-shop__send"><img src="assets/icons/whatsapp.svg" alt="" width="18" height="18" loading="lazy">Enviar pedido por WhatsApp</div>
+              <p class="pc-shop__pay">Pago con llave, sin comisión</p>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios" style="--hm: 2" aria-labelledby="servicios-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="servicios-h">Software, apps y webs a la medida de tu proceso</h2>
+          <ul class="rows">
+            <li><span class="rows__name">Automatización de procesos</span><p>Formatos, informes y avisos de vencimiento que hoy se hacen a mano.</p></li>
+            <li><span class="rows__name">Software a medida</span><p>Sistemas hechos sobre tu operación, como Trilla.</p></li>
+            <li><span class="rows__name">Asistentes de WhatsApp</span><p>Atienden y toman pedidos en el chat, como papedir.</p></li>
+            <li><span class="rows__name">Aplicaciones web</span><p>Para tu equipo o tus clientes, desde el celular.</p></li>
+            <li><span class="rows__name">Integraciones y APIs</span><p>Hojas de cálculo, carpetas y WhatsApp conectados a tu sistema.</p></li>
+            <li><span class="rows__name">Páginas web y tiendas virtuales</span><p>Para presentar tu negocio y vender en línea.</p></li>
+          </ul>
+        </div>
+        <div class="frame span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "Tu sistema conectado con WhatsApp, Google Sheets, Google Drive, archivos de Excel y PDF.", "center": {"label": "Tu sistema", "icon": "ui:boxes"}, "spokes": [{"label": "WhatsApp", "icon": "whatsapp"}, {"label": "Google Sheets", "icon": "google-sheets"}, {"label": "Google Drive", "icon": "google-drive"}, {"label": "Excel", "icon": "xlsx"}, {"label": "PDF", "icon": "pdf"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="contratos" style="--hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="contratos-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="contratos-h">Con Fumi Espray automatizamos el papeleo de cada cobro. <span class="muted">En construcción: piloto en enero y febrero de 2027.</span></h2>
+          <p>Fumi Espray SAS controla plagas y trabaja con contratos públicos: 286 contratos en SECOP II entre 2017 y 2026, y hasta 45 a la vez con 32 entidades. Cada pago pide un paquete de documentos que se radica dos veces, en la entidad y en SECOP II.</p>
+          <p>La fase 1 trae una carpeta por contrato, una hoja maestra con las cifras y asistentes de IA que redactan el informe y la cuenta de cobro y avisan vencimientos. Una persona revisa todo; la IA no inventa cifras ni fotos. Ya hay 38 contratos cargados.</p>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="La lista del paquete de pago de un contrato en un mes: tres documentos listos y tres por preparar, entre ellos la cuenta de cobro">
+          <div class="stage stage--fade-b"><div class="at-rise fit" data-ui-loop aria-hidden="true">
+            <div class="ui ui-panel ui-checks" data-ui="checklist">
+              <div class="ui-checks__head">
+                <div class="ui-title">Paquete de pago · marzo</div>
+                <span class="ui-spacer"></span>
+                <div class="ui-meta" data-checks-count>3 de 6</div>
+              </div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+              <ul class="ui-checks__list">
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Informe de actividades con fotos</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Constancias de servicio</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Planilla de aportes</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cuenta de cobro (borrador por revisar)</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Factura electrónica</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Certificado del supervisor</span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto" style="--hm: 2" aria-labelledby="contacto-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="contacto-h">Cómo empieza un proyecto con PISCODEX</h2>
+          <ol class="pc-steps">
+            <li><b>Escuchamos</b><p>Conocemos tu negocio y el reto que quieres resolver.</p></li>
+            <li><b>Proponemos</b><p>Definimos el alcance, las funciones y una propuesta.</p></li>
+            <li><b>Desarrollamos</b><p>Avanzamos contigo y validamos cada parte.</p></li>
+          </ol>
+          <div class="ui ui-wa" role="group" aria-label="Vista previa del mensaje">
+            <p class="ui-wa__head"><img src="assets/icons/whatsapp.svg" alt="" width="28" height="28" loading="lazy">Así llega tu mensaje a WhatsApp</p>
+            <p class="ui-wa__msg" id="preview"></p>
+          </div>
+        </div>
+        <div class="pc-formbox span-6 start-7">
+          <form class="form" id="lead" action="https://wa.me/573118572799" method="get" target="_blank" data-endpoint="" data-fix="Revisa {n} campo antes de seguir." novalidate>
+            <div class="field field--full"><label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="nombre-err">
+              <p class="field__error" id="nombre-err" hidden>Escribe tu nombre para saber con quién hablamos.</p></div>
+            <div class="field field--full"><label for="empresa">Empresa o negocio <span class="muted">(opcional)</span></label>
+              <input id="empresa" name="empresa" type="text" autocomplete="organization"></div>
+            <div class="field field--full"><label for="servicio">Qué quieres resolver</label>
+              <select id="servicio" name="servicio">
+                <option>Automatizar un proceso</option>
+                <option>Software a medida</option>
+                <option>Asistente de WhatsApp</option>
+                <option>Página web o tienda virtual</option>
+                <option>Integraciones / APIs</option>
+                <option>No sé todavía: necesito asesoría</option>
+              </select></div>
+            <div class="field field--full"><label for="detalle">Cuéntanos el proceso <span class="muted">(opcional)</span></label>
+              <textarea id="detalle" name="detalle" rows="3" autocomplete="off"></textarea></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Cuéntanos tu proceso</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small muted">El formulario no guarda tus datos: arma el mensaje y abre WhatsApp para que tú lo envíes.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> PISCODEX · Software & Technology</div></footer>
+
+<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Tu proceso, en un mensaje de WhatsApp</h2>
+        <p class="t-small muted">Nombre, negocio y lo que quieres resolver. El resto lo hablamos en el chat.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#contacto">Cuéntanos tu proceso<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo pc-logo" href="#top" aria-label="PISCODEX, inicio">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#19d5df" stroke-width="2"/><path d="M10 20V8h4.6a3.9 3.9 0 0 1 0 7.8H10" fill="none" stroke="#19d5df" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span translate="no">PIS<b>CODEX</b></span>
+          </a>
+          <p class="footer__lede">Software &amp; Technology. Software a medida, apps y automatización para negocios.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Casos</h3><ul><li><a href="#trilla">Trilla</a></li><li><a href="#papedir">papedir</a></li><li><a href="#contratos">Contratos</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Empresa</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Cuéntanos tu proceso</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>WhatsApp</h3><ul><li><a href="https://wa.me/573118572799" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 PISCODEX · Software &amp; Technology</span>
+        <span class="credits">Los nombres y logos de productos son marcas de sus dueños.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="#contacto">Cuéntanos tu proceso</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 <script>
-const WHATSAPP_NUMBER = "573118572799"; // Cambia esto por el indicativo + número, sin +, espacios ni guiones.
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("lead").addEventListener("submit",e=>{
- e.preventDefault();
- if(WHATSAPP_NUMBER.includes("X")){alert("Falta configurar el número de WhatsApp de PISCODEX.");return;}
- const msg=["Hola, PISCODEX. Quiero información sobre un proyecto.","Nombre: "+nombre.value,"Teléfono: "+telefono.value,"Empresa: "+(empresa.value||"No indicada"),"Servicio: "+servicio.value,"Detalle: "+(detalle.value||"Quiero conversar sobre mi idea.")].join("\n");
- window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
-});
+  /* the form builds a WhatsApp message and opens it; system.js checks the name first and keeps what was typed when it is missing */
+  const WHATSAPP_NUMBER = "573118572799"; // indicativo + número, sin +, espacios ni guiones
+  const f = id => document.getElementById(id).value.trim();
+  const message = () => [
+    "Hola, PISCODEX. Quiero contarles un proceso.",
+    "Nombre: " + (f("nombre") || "…"),
+    "Empresa: " + (f("empresa") || "No indicada"),
+    "Quiero resolver: " + f("servicio"),
+    "Detalle: " + (f("detalle") || "Lo cuento en el chat.")
+  ].join("\n");
+  const preview = document.getElementById("preview");
+  const show = () => { preview.textContent = message(); };
+  document.getElementById("lead").addEventListener("input", show);
+  show();
+  document.getElementById("lead").addEventListener("submit", e => {
+    const form = e.currentTarget;
+    if (!form.checkValidity()) return;
+    e.preventDefault();
+    const msg = message();
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
 </script>
 </body>
 </html>
