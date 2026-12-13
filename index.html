@@ -196,6 +196,18 @@
     footer.footer .footer__col { grid-column: auto / span 4; }
   }
   @media (max-width: 639px) { .pc-formbox { padding: var(--s-5); } }
+  /* el celular se lee de corrido: cada sección mide su contenido, sin estirarse a una o dos pantallas
+     ni partirse en dos mitades (eso dejaba 400-550 px de aire entre secciones). 64 px arriba y 32 abajo:
+     96 px entre una sección y la siguiente. scroll-margin deja el h2 24 px bajo el encabezado fijo de 56. */
+  @media (max-width: 639px) {
+    main > .section:not(.hero), footer.closing { min-height: 0; padding-block: var(--s-8) var(--s-6); scroll-margin-top: var(--s-4); }
+    footer.closing { padding-bottom: calc(var(--s-6) + var(--bar)); }
+    #trilla { padding-top: var(--s-9); }
+    #trilla .app.fill { flex: none; height: 380px; }
+    :is(#papedir, #servicios, #contratos, #contacto) > .wrap > .grid { height: auto; grid-template-rows: none; row-gap: var(--s-7); }
+    footer.closing.g2m > .wrap { grid-template-rows: none; row-gap: var(--s-9); }
+    #servicios .frame { --ratio: 100%; }
+  }
 </style>
 </head>
 <body>
